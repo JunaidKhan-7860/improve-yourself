@@ -386,3 +386,5 @@ python app.py
 **Made for creators by creators. Build skills, gain XP, become elite. 🚀**
 
 *Current Version: 1.0 MVP | Built 2026*
+#   i m p r o v e - y o u r s e l f  
+ 
