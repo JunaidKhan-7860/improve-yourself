@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ mission.title }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/missions.css') }}">
+{% endblock %}
+{% block content %}
+<section class="page-header" data-animate="hero">
+  <a href="{{ url_for('missions.list_missions') }}" class="back-link">← Mission Board</a>
+  <div class="mission-title-row">
+    <span class="rarity {{ mission.rarity_class }}">{{ mission.rarity_class }}</span>
+    <h1>{{ mission.title }}</h1>
+  </div>
+  <p class="muted">{{ mission.category }} · D{{ mission.difficulty }} · +{{ mission.xp_reward }} XP</p>
+</section>
+
+<article class="glass premium-card mission-workflow" data-animate="card">
+  <p class="mission-desc">{{ mission.description }}</p>
+  <p class="muted mission-note">{{ t('mission_xp_only_approved') }}</p>
+
+  {% if not user_mission %}
+  <div class="workflow-step">
+    <h3>Step 1 — Mission Accept Kar</h3>
+    <p class="muted">Brief commit kar. XP sirf AI verified upload ke baad milega.</p>
+    <form method="post" action="{{ url_for('missions.accept', mission_id=mission.id) }}">
+      <button type="submit" class="btn btn-primary btn-lg">{{ t('mission_accept') }}</button>
+    </form>
+  </div>
+
+  {% elif user_mission.status == 'completed' %}
+  <div class="status-banner approved">
+    <h3>{{ t('mission_complete_dominated') }}</h3>
+    <p>+{{ mission.xp_reward }} XP bank ho gaya.</p>
+    {% if user_mission.latest_submission %}
+    <p class="muted ai-feedback">{{ user_mission.latest_submission.ai_feedback }}</p>
+    {% endif %}
+  </div>
+
+  {% elif user_mission.status == 'pending_review' %}
+  <div class="status-banner pending">
+    <h3>{{ t('mission_pending') }}</h3>
+  </div>
+
+  {% else %}
+  <div class="workflow-steps">
+    <div class="step done">1. Accepted</div>
+    <div class="step active">2. {{ t('mission_upload') }}</div>
+    <div class="step">3. AI Review</div>
+    <div class="step">4. XP</div>
+  </div>
+
+  {% if user_mission.status == 'revision_requested' %}
+  <div class="status-banner revision">
+    <h3>{{ t('mission_revision') }}</h3>
+    <p>{{ user_mission.revision_note or user_mission.latest_submission.ai_feedback }}</p>
+  </div>
+  {% endif %}
+
+  <div class="upload-zone" id="upload-zone">
+    <input type="file" id="proof-file" accept=".png,.jpg,.jpeg,.gif,.webp,.mp4,.mov,.webm,.zip,.prproj,.aep,.drp" hidden>
+    <div class="upload-inner">
+      <span class="upload-icon">⬆</span>
+      <p><strong>Drag & drop</strong> ya click — screenshot, MP4, project file</p>
+      <p class="muted">AI mentor tera proof analyze karega</p>
+    </div>
+    <div id="upload-preview" class="upload-preview hidden"></div>
+  </div>
+
+  <button type="button" class="btn btn-primary btn-lg" id="submit-proof" disabled>{{ t('mission_submit_review') }}</button>
+  <p id="submit-status" class="muted"></p>
+  {% endif %}
+</article>
+
+<div id="review-modal" class="review-modal hidden">
+  <div class="review-card glass">
+    <p class="eyebrow">AI Verification</p>
+    <h2 id="review-verdict">Analyze ho raha hai…</h2>
+    <p id="review-feedback" class="ai-feedback"></p>
+    <p id="review-score" class="muted"></p>
+    <a href="{{ url_for('missions.list_missions') }}" class="btn btn-primary" id="review-close">Continue</a>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.MISSION_SUBMIT_URL = "{{ url_for('missions.submit', mission_id=mission.id) }}";</script>
+<script src="{{ url_for('static', filename='js/missions.js') }}"></script>
+{% endblock %}

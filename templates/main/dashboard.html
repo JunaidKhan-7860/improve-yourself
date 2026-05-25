@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<section class="dash-hero glass premium-card" data-animate="hero">
+  <div class="profile-panel">
+    <div class="avatar-ring">
+      <span class="avatar-letter">{{ current_user.username[0]|upper }}</span>
+      <svg class="level-ring" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" class="ring-bg"/>
+        <circle cx="50" cy="50" r="44" class="ring-fill" style="stroke-dashoffset: {{ 276 - (xp_current / xp_needed * 276) }}"/>
+      </svg>
+    </div>
+    <div class="profile-meta">
+      <p class="eyebrow">{{ current_user.specialization_label }}</p>
+      <h1>{{ t('dash_welcome') }}, {{ current_user.username }} 🔥</h1>
+      <p class="rank-title neon-text">{{ current_user.rank_name }}</p>
+      <p class="path-tagline muted">{{ path_tagline }}</p>
+      <p class="muted">{{ current_user.skill_label }} · Goal: {{ current_user.goal_label }}</p>
+      <div class="level-row">
+        <span>LVL <strong class="counter" data-count="{{ current_user.level }}">0</strong></span>
+        <span>XP <strong class="counter" data-count="{{ current_user.xp }}">0</strong></span>
+        <span>🔥 <strong class="counter" data-count="{{ current_user.streak }}">0</strong>d</span>
+      </div>
+    </div>
+  </div>
+  <div class="xp-panel">
+    <div class="xp-bar premium-xp" data-progress="{{ (xp_current / xp_needed * 100)|int }}">
+      <div class="xp-fill"></div>
+      <div class="xp-glow"></div>
+    </div>
+    <p class="muted xp-label">{{ xp_current }} / {{ xp_needed }} {{ t('dash_xp_next') }}</p>
+  </div>
+</section>
+
+<section class="widget-grid">
+  <article class="glass widget stat-widget" data-animate="card">
+    <span class="widget-icon">◎</span>
+    <div>
+      <p class="widget-label">{{ t('dash_focus_stat') }}</p>
+      <p class="widget-value counter" data-count="{{ focus_week }}">0</p>
+      <p class="muted">{{ current_user.focus_minutes_total }} min total</p>
+    </div>
+  </article>
+  <article class="glass widget stat-widget" data-animate="card">
+    <span class="widget-icon">⚡</span>
+    <div>
+      <p class="widget-label">{{ t('dash_missions_done') }}</p>
+      <p class="widget-value counter" data-count="{{ completed_count }}">0</p>
+    </div>
+  </article>
+  <article class="glass widget stat-widget" data-animate="card">
+    <span class="widget-icon">📡</span>
+    <div>
+      <p class="widget-label">{{ t('dash_streak') }}</p>
+      <p class="widget-value counter" data-count="{{ current_user.streak }}">0</p>
+      <p class="muted">Consistency maintain kar</p>
+    </div>
+  </article>
+  <a href="{{ url_for('timer.index') }}" class="glass widget cta-widget" data-animate="card">
+    <span class="widget-icon large">⏱</span>
+    <div>
+      <p class="widget-label">{{ t('timer_focus_on') }}</p>
+      <p class="neon-text">{{ t('dash_start_focus') }} →</p>
+    </div>
+  </a>
+</section>
+
+<div class="dash-columns">
+  <section class="glass premium-card" data-animate="card">
+    <h2>{{ t('dash_daily_quests') }}</h2>
+    <ul class="quest-list">
+      {% set quest_labels = {
+        'focus_session': 'Ek focus session complete kar',
+        'mission_progress': 'Koi mission AI se approve karwa',
+        'mentor_chat': 'AI mentor se baat kar'
+      } %}
+      {% for q in daily_quests %}
+      <li class="quest-item {% if q.completed %}done{% endif %}">
+        <span>{{ quest_labels.get(q.quest_slug, q.quest_slug) }}</span>
+        <div class="mini-bar"><div style="width:{{ (q.progress / q.target * 100)|int }}%"></div></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="glass premium-card" data-animate="card">
+    <h2>{{ t('dash_activity') }}</h2>
+    <ul class="activity-feed">
+      {% for item in activity %}
+      <li><span class="feed-dot"></span>{{ item.message }}<time>{{ item.created_at.strftime('%H:%M') }}</time></li>
+      {% else %}
+      <li class="muted">Journey shuru kar — pehla mission accept kar ⚡</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="glass premium-card wide-card" data-animate="card">
+  <div class="card-header-row">
+    <h2>{{ t('dash_active_missions') }}</h2>
+    <a href="{{ url_for('missions.list_missions') }}" class="btn btn-ghost btn-sm">{{ t('dash_view_all') }}</a>
+  </div>
+  {% if active_missions %}
+  <div class="mission-track-list">
+    {% for um in active_missions %}
+    <a href="{{ url_for('missions.detail', mission_id=um.mission.id) }}" class="mission-track">
+      <div class="track-info">
+        <span class="rarity {{ um.mission.rarity_class }}">{{ um.mission.rarity_class }}</span>
+        <strong>{{ um.mission.title }}</strong>
+      </div>
+      <span class="status-pill {{ um.status }}">{{ um.status_label }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">{{ t('dash_no_missions') }}</p>
+  {% endif %}
+</section>
+
+{% if badges %}
+<section class="glass premium-card" data-animate="card">
+  <h2>{{ t('dash_achievements') }}</h2>
+  <div class="badge-row">
+    {% for ua in badges %}
+    <div class="badge-chip" title="{{ ua.achievement.description }}">
+      <span>{{ ua.achievement.icon }}</span>
+      <small>{{ ua.achievement.name }}</small>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

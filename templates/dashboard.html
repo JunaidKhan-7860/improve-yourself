@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator OS - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050510;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: rgba(17, 17, 34, 0.95);
+            border-right: 2px solid rgba(0, 255, 255, 0.2);
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .sidebar-logo h2 {
+            font-size: 1.4em;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            border-left-color: #00ffff;
+            color: #00ffff;
+        }
+
+        .nav-item.active {
+            background: rgba(0, 255, 255, 0.15);
+            border-left-color: #00ffff;
+            color: #00ffff;
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+
+        .sidebar-profile {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 2px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .user-info {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .user-info p {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 5px 0;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 0, 128, 0.2);
+            border: 2px solid #ff0080;
+            border-radius: 8px;
+            color: #ff0080;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 0, 128, 0.3);
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            flex: 1;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header-title h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00ffff, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(17, 17, 34, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #00ffff;
+            margin-top: 5px;
+        }
+
+        /* XP PROGRESS */
+        .xp-section {
+            background: rgba(17, 17, 34, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .xp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .rank-info h3 {
+            font-size: 1.3em;
+            color: #00ffff;
+        }
+
+        .rank-info p {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .xp-value {
+            font-size: 1.2em;
+            color: #ff00ff;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #00ccff);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+        }
+
+        /* CONTENT GRID */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* MISSIONS */
+        .missions-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #00ffff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .missions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .mission-card {
+            background: rgba(17, 17, 34, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .mission-card:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3),
+                        inset 0 0 20px rgba(0, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .mission-card:hover::before {
+            left: 100%;
+        }
+
+        .mission-card.completed {
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .mission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .mission-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .difficulty-badge {
+            font-size: 0.75em;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .difficulty-easy {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+        }
+
+        .difficulty-medium {
+            background: rgba(255, 200, 0, 0.2);
+            color: #ffc800;
+        }
+
+        .difficulty-hard {
+            background: rgba(255, 0, 100, 0.2);
+            color: #ff0064;
+        }
+
+        .mission-desc {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .mission-category {
+            display: inline-block;
+            font-size: 0.8em;
+            background: rgba(138, 43, 226, 0.2);
+            color: #da70d6;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .mission-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .xp-reward {
+            font-size: 1em;
+            color: #ff00ff;
+            font-weight: bold;
+        }
+
+        .mission-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #00ffff, #00ccff);
+            border: none;
+            color: #050510;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .mission-btn:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .mission-btn:disabled {
+            background: rgba(0, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.4);
+            cursor: not-allowed;
+        }
+
+        /* RIGHT SIDEBAR */
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .widget {
+            background: rgba(17, 17, 34, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .widget-title {
+            font-size: 1.1em;
+            color: #00ffff;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank-position {
+            font-weight: bold;
+            color: #00ffff;
+            min-width: 30px;
+        }
+
+        .rank-name {
+            flex: 1;
+            padding: 0 10px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .rank-score {
+            color: #ff00ff;
+            font-weight: bold;
+        }
+
+        .ai-mentor {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 350px;
+            height: auto;
+            background: rgba(17, 17, 34, 0.95);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.2);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .ai-mentor.hidden {
+            transform: scale(0.1);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .mentor-header {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(138, 43, 226, 0.2));
+            padding: 15px;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 13px 13px 0 0;
+        }
+
+        .mentor-title {
+            font-weight: bold;
+            color: #00ffff;
+        }
+
+        .mentor-close {
+            background: none;
+            border: none;
+            color: #00ffff;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+
+        .mentor-messages {
+            height: 200px;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .message.ai {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            border-left: 3px solid #00ffff;
+        }
+
+        .mentor-input-box {
+            padding: 15px;
+            border-top: 2px solid rgba(0, 255, 255, 0.2);
+            display: flex;
+            gap: 10px;
+        }
+
+        .mentor-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(10, 10, 20, 0.8);
+            color: white;
+            font-size: 0.9em;
+            outline: none;
+        }
+
+        .mentor-input:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .mentor-send {
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #00ffff, #00ccff);
+            border: none;
+            color: #050510;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .mentor-send:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+
+        /* PORTFOLIO SECTION */
+        .portfolio-section {
+            margin-top: 30px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .portfolio-item {
+            background: rgba(17, 17, 34, 0.8);
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            border-color: rgba(138, 43, 226, 0.6);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .portfolio-title {
+            color: #da70d6;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-category {
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-mentor {
+                width: 100%;
+                position: static;
+                margin-top: 30px;
+            }
+
+            .ai-mentor.hidden {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                padding: 0;
+                border: none;
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .missions-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header-stats {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mission-card {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .stat-value {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>⚡ IMPROVE</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="switchTab('missions')">🎯 Missions</div>
+                <div class="nav-item" onclick="switchTab('portfolio')">📁 Portfolio</div>
+                <div class="nav-item" onclick="switchTab('leaderboard')">🏆 Leaderboard</div>
+                <div class="nav-item" onclick="switchTab('settings')">⚙️ Settings</div>
+            </nav>
+
+            <div class="sidebar-profile">
+                <div class="user-info">
+                    <p style="color: #00ffff;">📍 LOGGED IN</p>
+                    <p id="sidebarUsername">Creator</p>
+                    <p id="sidebarRank" style="color: #ff00ff;">Rookie Editor</p>
+                </div>
+                <button class="logout-btn" onclick="logout()">LOGOUT</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <div class="header">
+                <div class="header-top">
+                    <div class="header-title">
+                        <h1>Creator Headquarters</h1>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">TOTAL XP</div>
+                            <div class="stat-value" id="headerXP">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">STREAK</div>
+                            <div class="stat-value" id="headerStreak">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">COMPLETED</div>
+                            <div class="stat-value" id="headerCompleted">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XP PROGRESS -->
+                <div class="xp-section">
+                    <div class="xp-header">
+                        <div class="rank-info">
+                            <h3 id="rankTitle">Rookie Editor</h3>
+                            <p id="rankDesc">Master the basics of video editing</p>
+                        </div>
+                        <div class="xp-value" id="xpProgress">0 / 1000 XP</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTENT GRID -->
+            <div class="content-grid">
+                <!-- MISSIONS SECTION -->
+                <div class="missions-section">
+                    <div class="section-title">⚡ Active Missions</div>
+                    <div class="missions-container" id="missionsContainer">
+                        <!-- Missions render here -->
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDEBAR -->
+                <div class="right-sidebar">
+                    <!-- QUICK STATS -->
+                    <div class="widget">
+                        <div class="widget-title">⏱️ Quick Stats</div>
+                        <div class="leaderboard-item">
+                            <div class="rank-name">Last Session</div>
+                            <div class="rank-score" id="lastSession">2h</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="rank-name">Total Time</div>
+                            <div class="rank-score" id="totalTime">12h</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="rank-name">Best Streak</div>
+                            <div class="rank-score" id="bestStreak">5 days</div>
+                        </div>
+                    </div>
+
+                    <!-- MINI LEADERBOARD -->
+                    <div class="widget">
+                        <div class="widget-title">🏆 Top Creators</div>
+                        <div id="leaderboardWidget">
+                            <!-- Leaderboard renders here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PORTFOLIO SECTION -->
+            <div class="portfolio-section">
+                <div class="section-title">📁 Completed Portfolio</div>
+                <div class="portfolio-grid" id="portfolioGrid">
+                    <p style="color: rgba(255, 255, 255, 0.5);">Complete missions to build your portfolio...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI MENTOR -->
+    <div class="ai-mentor" id="aiMentor">
+        <div class="mentor-header">
+            <div class="mentor-title">🤖 AI Mentor</div>
+            <button class="mentor-close" onclick="toggleMentor()">✕</button>
+        </div>
+        <div class="mentor-messages" id="mentorMessages">
+            <div class="message ai">Hey Creator! 👋 Ask me anything about editing, freelancing, or growing your channel!</div>
+        </div>
+        <div class="mentor-input-box">
+            <input type="text" class="mentor-input" id="mentorInput" placeholder="Ask me anything..." onkeypress="handleMentorInput(event)">
+            <button class="mentor-send" onclick="sendMentorMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== MISSION DATA ====================
+        const missions = [
+            {
+                id: 1,
+                title: "🎬 Pehla Cinematic Reel",
+                desc: "Create cinematic edit with music sync",
+                xp: 250,
+                difficulty: "easy",
+                category: "Editing",
+                done: false
+            },
+            {
+                id: 2,
+                title: "🎮 Gaming Montage",
+                desc: "Create gaming montage with effects",
+                xp: 400,
+                difficulty: "medium",
+                category: "VFX",
+                done: false
+            },
+            {
+                id: 3,
+                title: "🎨 Color Grading Masterclass",
+                desc: "Practice cinematic color grading",
+                xp: 300,
+                difficulty: "medium",
+                category: "Color",
+                done: false
+            },
+            {
+                id: 4,
+                title: "⚡ 30-Second Ad",
+                desc: "Create compelling short-form content",
+                xp: 200,
+                difficulty: "easy",
+                category: "Shorts",
+                done: false
+            },
+            {
+                id: 5,
+                title: "🎵 Beat Sync Perfection",
+                desc: "Master beat-synced editing techniques",
+                xp: 350,
+                difficulty: "hard",
+                category: "Music",
+                done: false
+            },
+            {
+                id: 6,
+                title: "✂️ Transition Master",
+                desc: "Create 10 unique smooth transitions",
+                xp: 275,
+                difficulty: "medium",
+                category: "Transitions",
+                done: false
+            }
+        ];
+
+        // ==================== RANK SYSTEM ====================
+        const ranks = [
+            { name: "Rookie Editor", minXP: 0, maxXP: 1000, desc: "Master the basics of video editing" },
+            { name: "Grind Soldier", minXP: 1000, maxXP: 2500, desc: "Push through the hard times" },
+            { name: "Motion Hunter", minXP: 2500, maxXP: 5000, desc: "Hunt for smooth motion and transitions" },
+            { name: "Cinematic Creator", minXP: 5000, maxXP: 8000, desc: "Create cinematic masterpieces" },
+            { name: "Elite Creator", minXP: 8000, maxXP: Infinity, desc: "Legendary status achieved" }
+        ];
+
+        // ==================== AI MENTOR RESPONSES ====================
+        const mentorResponses = {
+            // ===== ENGLISH RESPONSES =====
+            "client": "Start with micro-creators (10k-50k followers) on Instagram 💼 They pay ₹500-2000 per video. DM them with before/after examples of your work. Show confidence, not desperation!",
+            "money": "Here's the real strategy: Start charging ₹300-500 per video, do 10 projects, then raise to ₹1000. After 20 projects, charge ₹2000+. Volume builds your portfolio! 💰",
+            "rate": "Don't undercharge! Your first 3 clients: ₹500-1000. Next 3: ₹1000-2000. Then jump to ₹3000+. Remember, people judge quality by price. Low rates = low trust.",
+            "clips": "Best FREE sources: Pexels (4K quality 🔥), Mixkit (perfect transitions), Pixabay (reliable), Unsplash (trendy). Pro tip: Download in bulk, organize by category!",
+            "footage": "Can't find footage? Search 'free stock video' on YouTube, use Pixabay, or create your own B-roll. Mobile phone videos work too if lit properly!",
+            "edit": "Music is EVERYTHING. Sync beats to cuts first 🎵 Then add transitions. Then motion blur. Then effects. In that order. People watch music, not your edits!",
+            "beat sync": "Count beats in music, cut on every 4th beat, use transitions between cuts. It makes even boring footage look professional. This is 70% of 'good editing'.",
+            "trend": "Trending now: Jump cuts with beat, vertical text overlays, color grading + desaturation, fast pacing. Copy top creators (Reels/Shorts) and remix the style!",
+            "trending": "Follow FamousHD, Sam Kolder style edits, and music-sync content. Check TikTok FYP every day - that's your trend source. What's viral today is outdated next week!",
+            "color": "Start with a LUT, don't overthink! 🎨 Warm skin: +5 warmth. Cool cinematic: -10 warmth, -5 saturation. Film look: -15 saturation, +10 shadows. Then fine-tune!",
+            "grading": "Best workflow: Shadow lift (+8), Gamma (+3), Highlights clip (-2). Then add LUT. Then bump saturation +10. Done! Over-grading kills footage quality.",
+            "effect": "90% of professional edits use: motion blur, zoom transitions, beat-sync cuts, subtle glow. That's it! Effects like explosions make you look amateur. Subtlety = skill!",
+            "how": "Want to improve? Watch every frame of your favorite creator's content. Pause and ask: Why this transition? Why this color? Why this timing? Steal their brain!",
+            "earnings": "Realistic path: Fiverr ₹500/video → YouTube ₹10/1000views → Sponsorships ₹50,000+. But you need 100k subs first. Build portfolio → Build audience → Monetize.",
+            "youtube": "Post consistently (1 video/week minimum). First 100 videos get NO views. But video 101 goes viral if your skills are tight! Upload anyway.",
+            "portfolio": "Show your TOP 3 projects ONLY. Not your first 10. Quality > quantity. 1 amazing 15-second reel beats 100 mediocre ones. Curate ruthlessly!",
+            "upload": "Multi-post strategy: YouTube (long-form), Instagram Reels (short+polished), TikTok (most views), YouTube Shorts (algorithm friendly). Same edit, different platforms!",
+            "business": "Invoice after delivery (not before). Start with 50% upfront. Get contracts (even simple Google Docs). Protect yourself from scope creep!",
+            "stuck": "Feeling stuck? Take a break, watch tutorials on 2x speed, then edit something fun (no client). Your best work comes after rest, not burnout!",
+            "learning": "Learn by doing, not watching. Make 50 bad edits before 1 good one. Every video teaches you something. Don't wait to be 'ready' - start now and suck!",
+            "software": "Adobe Premiere > DaVinci (free) > CapCut (mobile). Choose one and master it. Switching tools slows you down. Go deep, not wide!",
+            "phone": "CapCut on mobile is legit! Clips, color, effects, exports fast. Use it for quick gigs. Full workflow on desktop though - you'll outgrow mobile.",
+            
+            // ===== HINGLISH RESPONSES =====
+            "paisa": "Arre bhai/bahen, start mein ₹300-500 charge kar, 10 projects kar, phir ₹1000 laga. Sab kaam karte hue paisa badhega! 🎯 Low rate = low respect!",
+            "kitna": "₹500-1000 shuru kar, phir ₹2000, phir ₹5000 tak ja sakta hai! Experience aur portfolio se rate badhta hai. Ghabraho mat! 💪",
+            "client kaise": "Instagram pe micro-creators ko DM kar - 10k to 50k followers wale log CHAHTE hain affordable video editors! Before-after dikhao, confident raho! 📱",
+            "editing tips": "Paisa music pe sab kuch depend karta hai! 🎵 Pehle music se beat sync kar, phir transitions, phir effects. Is tarah sab ka work aadha ho jaata hai!",
+            "colors": "Don't overthink bhai! Ek LUT laga, saturation +10, shadows thode light kar. Bas! 🎨 Zyada grading = amateurish lag jaata hai. Simplicity = pro look!",
+            "kya kare": "Thak gaye? Break lo, YouTube tutorials dekho 2x speed par, phir apni style se edit kar. Acha work after rest mein hi aata hai! 😊",
+            "free footage": "Pexels, Pixabay, Unsplash - sab free hai! Ya apna phone se B-roll shoot kar. Achhi lighting + steady hands = professional footage! 📹",
+            "portfolio": "Apna best 3 videos hi dikhao, baaki bhul jao! 1 amazing video 100 average videos se better hota hai. Quality over quantity! ✨",
+            "reels": "Reels, Shorts, TikTok - same video, alag platforms. Har jagah post kar, views zyada aayenge! Algorithm ko hamesha fresh content pasand hai! 🚀",
+            "help": "Stuck feel kar raha? Relax bhai! First 50 edits theek nahi honge. Ye normal hai. 51st video se magic shuru hota hai! Keep grinding! 💯",
+            "sikhna": "YouTube tutorials se sikhna important nahi - KARTE HUVE SIKHNA important hai! 50 bad edits kar, phir 1 acha banne lag jaayega!",
+            "advice": "Apne favourite creator ko dekh, pause kar, pucho: Ye transition kyun? Ye color kyun? Ye timing kyun? Their brain ko copy kar, apna style baad mein develop hoga! 🧠",
+            "stress": "Arre, tension mat le! ₹500 se start kar, 100 projects kar, phir see. Sab apne aap normal ho jaayega. Progress over perfection! 🎬",
+            "motivation": "Tum kar sakte ho! Hazar log pehle se hain, par tum better ho sakte ho. Shuru kar aur consistent raho. 6 months mein difference dikhai dega! 🌟",
+            "hindi": "Namaste! Main aapka digital mentor hoon! Hindi, English, Hinglish - jo acha lage bol! 🙏 Kya shikhna hai aaj?",
+            "aasan": "Video editing easy nahi par aasan zaroori hai. Sirf paach cheeze seekh: Music sync, Color, Transitions, Effects, Timing. Bas! 💪",
+            "baat": "Sach bolun? Zyada sochna band kar, kaam shuru kar! Jab work karoge tab jo galti hogi, vo seekhke advance banega. Overthinking mein time waste hota hai! ⏱️",
+            
+            // ===== MOTIVATIONAL RESPONSES =====
+            "hello": "Hey! I'm your AI mentor 🤖 Ask me about editing, clients, money, trends, or anything creator-related! English, Hindi, or Hinglish - I understand all! 💪",
+            "hi": "Yo! What's up? Ready to level up your editing game? Ask me anything! 🎬✨",
+            "help": "You got this! Every pro started as a beginner. What do you need help with?",
+            "thanks": "You're welcome! Keep grinding, keep creating. See you at the top! 🚀",
+            "support": "I got your back! This journey is tough but worth it. What's on your mind?",
+            "default": "That's a great question! For video editing, clients, money, or portfolio - I'm your mentor. More specific question? 😊"
+        };
+
+        // ==================== LOCAL STORAGE ====================
+        function saveData() {
+            const gameData = {
+                xp: gameState.xp,
+                streak: gameState.streak,
+                lastSession: gameState.lastSession,
+                totalTime: gameState.totalTime,
+                bestStreak: gameState.bestStreak,
+                missions: missions,
+                lastUpdate: new Date().getTime()
+            };
+            localStorage.setItem('gameData', JSON.stringify(gameData));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('gameData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                gameState.xp = data.xp || 0;
+                gameState.streak = data.streak || 0;
+                gameState.lastSession = data.lastSession || 0;
+                gameState.totalTime = data.totalTime || 0;
+                gameState.bestStreak = data.bestStreak || 0;
+                
+                // Load mission states
+                data.missions.forEach((savedMission, index) => {
+                    if (missions[index]) {
+                        missions[index].done = savedMission.done;
+                    }
+                });
+            }
+        }
+
+        // ==================== GAME STATE ====================
+        const gameState = {
+            xp: 0,
+            streak: 0,
+            lastSession: 2,
+            totalTime: 12,
+            bestStreak: 5,
+            currentTab: 'missions'
+        };
+
+        // ==================== RENDER MISSIONS ====================
+        function renderMissions() {
+            const container = document.getElementById('missionsContainer');
+            container.innerHTML = '';
+
+            missions.forEach((mission, index) => {
+                const isLocked = index > 0 && !missions[index - 1].done;
+                const missionEl = document.createElement('div');
+                missionEl.className = `mission-card ${mission.done ? 'completed' : ''}`;
+                
+                missionEl.innerHTML = `
+                    <div class="mission-header">
+                        <div class="mission-title">${mission.title}</div>
+                        <div class="difficulty-badge difficulty-${mission.difficulty}">
+                            ${mission.difficulty.toUpperCase()}
+                        </div>
+                    </div>
+                    <div class="mission-category">${mission.category}</div>
+                    <p class="mission-desc">${mission.desc}</p>
+                    <div class="mission-footer">
+                        <div class="xp-reward">+${mission.xp} XP</div>
+                        <button class="mission-btn" ${mission.done || isLocked ? 'disabled' : ''} 
+                                onclick="completeMission(${index})">
+                            ${mission.done ? 'COMPLETED ✅' : isLocked ? 'LOCKED 🔒' : 'COMPLETE'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(missionEl);
+            });
+        }
+
+        // ==================== COMPLETE MISSION ====================
+        function completeMission(index) {
+            if (!missions[index].done && (index === 0 || missions[index - 1].done)) {
+                missions[index].done = true;
+                gameState.xp += missions[index].xp;
+                gameState.streak++;
+                saveData();
+                updateUI();
+                renderMissions();
+                renderPortfolio();
+                showNotification(`MISSION COMPLETE! +${missions[index].xp} XP 🔥`);
+            }
+        }
+
+        // ==================== UPDATE UI ====================
+        function updateUI() {
+            // Get current rank
+            const currentRank = ranks.find(r => gameState.xp >= r.minXP && gameState.xp < r.maxXP) || ranks[0];
+            const nextRank = ranks[ranks.indexOf(currentRank) + 1] || currentRank;
+
+            // Update headers
+            document.getElementById('headerXP').textContent = gameState.xp;
+            document.getElementById('headerStreak').textContent = gameState.streak;
+            document.getElementById('headerCompleted').textContent = missions.filter(m => m.done).length;
+
+            // Update rank section
+            document.getElementById('rankTitle').textContent = currentRank.name;
+            document.getElementById('rankDesc').textContent = currentRank.desc;
+
+            // Update progress bar
+            const xpInRank = gameState.xp - currentRank.minXP;
+            const xpForRank = nextRank.minXP - currentRank.minXP;
+            const progress = Math.min((xpInRank / xpForRank) * 100, 100);
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('xpProgress').textContent = `${gameState.xp} / ${nextRank.minXP} XP`;
+
+            // Update sidebar
+            const username = localStorage.getItem('currentUser') || 'Creator';
+            document.getElementById('sidebarUsername').textContent = username.toUpperCase();
+            document.getElementById('sidebarRank').textContent = currentRank.name;
+
+            // Update quick stats
+            document.getElementById('lastSession').textContent = gameState.lastSession + 'h';
+            document.getElementById('totalTime').textContent = gameState.totalTime + 'h';
+            document.getElementById('bestStreak').textContent = gameState.bestStreak + ' days';
+
+            // Update leaderboard
+            updateLeaderboard();
+        }
+
+        // ==================== PORTFOLIO ====================
+        function renderPortfolio() {
+            const portfolioGrid = document.getElementById('portfolioGrid');
+            const completed = missions.filter(m => m.done);
+
+            if (completed.length === 0) {
+                portfolioGrid.innerHTML = '<p style="color: rgba(255, 255, 255, 0.5);">Complete missions to build your portfolio...</p>';
+                return;
+            }
+
+            portfolioGrid.innerHTML = '';
+            completed.forEach(mission => {
+                const item = document.createElement('div');
+                item.className = 'portfolio-item';
+                item.innerHTML = `
+                    <div class="portfolio-title">${mission.title}</div>
+                    <div class="portfolio-category">${mission.category}</div>
+                `;
+                portfolioGrid.appendChild(item);
+            });
+        }
+
+        // ==================== LEADERBOARD ====================
+        function updateLeaderboard() {
+            const leaderboardWidget = document.getElementById('leaderboardWidget');
+            
+            // Simulated leaderboard data
+            const leaderboardData = [
+                { rank: 1, name: localStorage.getItem('currentUser') || 'You', xp: gameState.xp },
+                { rank: 2, name: 'ProEditor01', xp: 4500 },
+                { rank: 3, name: 'CinematicDreams', xp: 3800 },
+                { rank: 4, name: 'MotionMaster', xp: 2100 },
+                { rank: 5, name: 'GrindSoldier', xp: 1200 }
+            ];
+
+            leaderboardWidget.innerHTML = '';
+            leaderboardData.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'leaderboard-item';
+                el.innerHTML = `
+                    <div class="rank-position">#${item.rank}</div>
+                    <div class="rank-name">${item.name}</div>
+                    <div class="rank-score">${item.xp} XP</div>
+                `;
+                leaderboardWidget.appendChild(el);
+            });
+        }
+
+        // ==================== AI MENTOR ====================
+        function sendMentorMessage() {
+            const input = document.getElementById('mentorInput');
+            const question = input.value.trim();
+            const questionLower = question.toLowerCase();
+
+            if (!question) return;
+
+            // Add user message
+            const messagesBox = document.getElementById('mentorMessages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message';
+            userMsg.textContent = question;
+            messagesBox.appendChild(userMsg);
+
+            // Get AI response - smart keyword matching
+            let response = mentorResponses['default'];
+            let matchedKeywordLength = 0;
+            
+            for (const key in mentorResponses) {
+                if (key !== 'default' && questionLower.includes(key) && key.length > matchedKeywordLength) {
+                    response = mentorResponses[key];
+                    matchedKeywordLength = key.length; // Prefer longer matches for more specific responses
+                }
+            }
+
+            // Add AI message with typing effect
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                aiMsg.innerHTML = '<span style="opacity: 0.7;">🤖 Mentor:</span> ' + response;
+                messagesBox.appendChild(aiMsg);
+                
+                // Auto-scroll to bottom
+                messagesBox.scrollTop = messagesBox.scrollHeight;
+            }, 500);
+
+            input.value = '';
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+        }
+
+        function handleMentorInput(event) {
+            if (event.key === 'Enter') {
+                sendMentorMessage();
+            }
+        }
+
+        function toggleMentor() {
+            document.getElementById('aiMentor').classList.toggle('hidden');
+        }
+
+        // ==================== TAB SWITCHING ====================
+        function switchTab(tab) {
+            gameState.currentTab = tab;
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (tab === 'missions') {
+                document.querySelector('.missions-section').style.display = 'flex';
+                document.querySelector('.portfolio-section').style.display = 'none';
+            } else if (tab === 'portfolio') {
+                document.querySelector('.missions-section').style.display = 'none';
+                document.querySelector('.portfolio-section').style.display = 'block';
+            }
+        }
+
+        // ==================== LOGOUT ====================
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = '/';
+        }
+
+        // ==================== NOTIFICATION ====================
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #00ffff, #ff00ff);
+                color: #050510;
+                padding: 15px 25px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 1000;
+                animation: slideInRight 0.5s ease-out;
+            `;
+            notif.textContent = message;
+            document.body.appendChild(notif);
+
+            setTimeout(() => {
+                notif.style.animation = 'slideInRight 0.5s ease-in reverse';
+                setTimeout(() => notif.remove(), 500);
+            }, 3000);
+        }
+
+        // ==================== INIT ====================
+        window.addEventListener('load', () => {
+            if (!localStorage.getItem('currentUser')) {
+                window.location.href = '/';
+            }
+            loadData();
+            renderMissions();
+            renderPortfolio();
+            updateUI();
+        });
+
+        // Save periodically
+        setInterval(saveData, 5000);
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>   

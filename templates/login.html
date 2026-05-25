@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improve Yourself - Creator OS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050510;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-box {
+            background: rgba(17, 17, 34, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            padding: 50px;
+            border-radius: 20px;
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.2),
+                        inset 0 0 40px rgba(0, 255, 255, 0.05);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .logo h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: #00ffff;
+            font-size: 0.9em;
+            margin-top: 8px;
+            letter-spacing: 3px;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.9em;
+            color: #00ffff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        input {
+            padding: 14px 16px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(10, 10, 20, 0.8);
+            color: white;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00ffff;
+            background: rgba(10, 10, 20, 0.95);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn {
+            padding: 14px;
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #00ffff, #00ccff);
+            color: #050510;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6),
+                        inset 0 0 20px rgba(0, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .signup-link a {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .error {
+            color: #ff0080;
+            font-size: 0.9em;
+            display: none;
+            margin-top: -10px;
+        }
+
+        .success {
+            color: #00ffff;
+            font-size: 0.9em;
+            display: none;
+            margin-top: -10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>⚡ IMPROVE</h1>
+                <p>CREATOR OPERATING SYSTEM</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Creator ID</label>
+                    <input type="text" id="username" placeholder="Enter your creator name" required>
+                    <span class="error" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Access Code</label>
+                    <input type="password" id="password" placeholder="Enter your access code" required>
+                    <span class="error" id="passwordError"></span>
+                </div>
+
+                <button type="submit" class="btn">ENTER SYSTEM 🚀</button>
+                <span class="error" id="loginError"></span>
+                <span class="success" id="loginSuccess"></span>
+            </form>
+
+            <div class="signup-link">
+                Demo Mode: Use any username/password to continue
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                document.getElementById('loginError').textContent = 'Please fill all fields';
+                document.getElementById('loginError').style.display = 'block';
+                return;
+            }
+
+            // Save username to localStorage
+            localStorage.setItem('currentUser', username);
+            
+            // Show success message
+            document.getElementById('loginSuccess').textContent = 'Access granted... Loading creator OS';
+            document.getElementById('loginSuccess').style.display = 'block';
+            
+            // Redirect after animation
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 800);
+        }
+
+        // Check if already logged in
+        if (localStorage.getItem('currentUser')) {
+            window.location.href = '/dashboard';
+        }
+    </script>
+</body>
+</html>

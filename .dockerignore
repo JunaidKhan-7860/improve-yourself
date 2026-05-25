@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+instance/
+uploads/
+.venv/
+.env
+.git
+.gitignore
+.DS_Store

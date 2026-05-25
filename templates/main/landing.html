@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Creator OS{% endblock %}
+{% block content %}
+<section class="hero landing-hero" data-animate="hero">
+  <div class="hero-glow"></div>
+  <p class="eyebrow">Creator Operating System</p>
+  <h1>Apna Creative Empire<br><span class="neon-text">Level Up Kar</span></h1>
+  <p class="lead">Missions · XP · Focus Timer · AI Mentor — sab ek futuristic OS mein</p>
+  <div class="hero-actions">
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg pulse">Profile Initialize Kar</a>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-lg">Login</a>
+  </div>
+  <p class="muted hero-tag">Elite creators excuses nahi dete — consistency se growth automatic hoti hai</p>
+</section>
+{% endblock %}

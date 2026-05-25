@@ -1,0 +1,50 @@
+.holo-header { position: relative; }
+.holo-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin-bottom: 1rem;
+}
+
+.holo-panel {
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.08), inset 0 0 60px rgba(0, 229, 255, 0.02);
+}
+
+.ai-avatar.hologram {
+  animation: holoPulse 3s ease-in-out infinite;
+}
+
+@keyframes holoPulse {
+  0%, 100% { box-shadow: 0 0 20px var(--accent); }
+  50% { box-shadow: 0 0 35px var(--accent2); }
+}
+
+.chat-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+  max-width: 88%;
+}
+
+.chat-row.user {
+  align-self: flex-end;
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.chat-row.assistant {
+  align-items: flex-start;
+}
+
+.chat-row time {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+  padding: 0 0.25rem;
+}
+
+.provider-note { font-size: 0.75rem; margin-top: 1rem; }
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+}

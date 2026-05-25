@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<section class="page-header" data-animate="hero">
+  <h1>Global Leaderboard</h1>
+  <p class="muted">Live creator rankings</p>
+</section>
+
+{% if creators %}
+<div class="top-showcase glass premium-card" data-animate="card">
+  {% for user in creators[:3] %}
+  <div class="top-creator rank-{{ loop.index }}">
+    <div class="top-avatar spec-{{ user.specialization }}">{{ user.username[0]|upper }}</div>
+    <strong>{{ user.username }}</strong>
+    <span class="muted">{{ user.rank_name }}</span>
+    <p class="neon-text">{{ user.xp }} XP</p>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="leaderboard glass premium-card" data-animate="card">
+  <table class="lb-table">
+    <thead>
+      <tr><th>#</th><th>Creator</th><th>Spec</th><th>Rank</th><th>LVL</th><th>XP</th><th>Streak</th></tr>
+    </thead>
+    <tbody>
+      {% for user in creators %}
+      <tr class="lb-row {% if user.id == current_user.id %}highlight{% endif %}" data-animate="row">
+        <td class="rank-num">{% if loop.index <= 3 %}🏆{% else %}{{ loop.index }}{% endif %}</td>
+        <td>
+          <div class="lb-user">
+            <span class="lb-avatar spec-{{ user.specialization }}">{{ user.username[0]|upper }}</span>
+            {{ user.username }}
+          </div>
+        </td>
+        <td><span class="spec-badge spec-{{ user.specialization }}">{{ user.specialization|upper }}</span></td>
+        <td>{{ user.rank_name }}</td>
+        <td>{{ user.level }}</td>
+        <td class="xp-cell">{{ user.xp }}</td>
+        <td>{{ user.streak }}d</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,239 @@
+.timer-page { max-width: 1100px; margin: 0 auto; }
+
+.timer-header { text-align: center; margin-bottom: 2rem; }
+.timer-header h1 { font-size: 2rem; }
+
+.timer-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 260px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.timer-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.mode-btn {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.mode-btn small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.mode-btn.active, .mode-btn:hover {
+  border-color: var(--accent);
+  background: rgba(0, 229, 255, 0.12);
+  box-shadow: var(--glow);
+}
+
+.timer-core {
+  padding: 2rem;
+  text-align: center;
+}
+
+.timer-ring-wrap {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 1.5rem;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255,255,255,0.06);
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 553;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s linear;
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#timer-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-shadow: var(--glow);
+}
+
+.mode-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 0.25rem;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.custom-minutes {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.custom-minutes label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.custom-minutes input {
+  width: 80px;
+  margin-top: 0.25rem;
+  padding: 0.4rem;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+}
+
+.timer-sidebar .premium-card {
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.session-history { list-style: none; font-size: 0.9rem; }
+
+.session-history li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.sound-slots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.sound-slots span {
+  flex: 1;
+  height: 32px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+}
+
+.focus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(5, 6, 15, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+}
+
+.focus-overlay.hidden { display: none; }
+
+#overlay-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 5rem;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.complete-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 6, 15, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.complete-modal.hidden { display: none; }
+
+.complete-card {
+  text-align: center;
+  padding: 2.5rem 3rem;
+  position: relative;
+  max-width: 400px;
+}
+
+.complete-burst {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0.2;
+  animation: completeBurst 1.5s ease infinite;
+}
+
+@keyframes completeBurst {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.1); opacity: 0.35; }
+}
+
+.complete-card h2 {
+  font-size: 2.5rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  position: relative;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 900px) {
+  .timer-layout {
+    grid-template-columns: 1fr;
+  }
+  .timer-modes {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .mode-btn { flex: 1; min-width: 100px; }
+}

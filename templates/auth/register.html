@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-panel glass premium-card" data-animate="hero">
+  <h1>{{ t('register_title') }}</h1>
+  <p class="muted">{{ t('register_sub') }}</p>
+  <form method="post" class="form">
+    <label>Username
+      <input type="text" name="username" required autocomplete="username" placeholder="creator_handle">
+    </label>
+    <label>Email
+      <input type="email" name="email" required autocomplete="email" placeholder="you@email.com">
+    </label>
+    <label>Password
+      <input type="password" name="password" required autocomplete="new-password" placeholder="min 6 characters">
+    </label>
+    <label>Confirm Password
+      <input type="password" name="confirm" required autocomplete="new-password">
+    </label>
+    <button type="submit" class="btn btn-primary btn-lg">{{ t('create_account') }}</button>
+  </form>
+  <p class="form-footer">Pehle se account hai? <a href="{{ url_for('auth.login') }}">Login kar</a></p>
+</section>
+{% endblock %}

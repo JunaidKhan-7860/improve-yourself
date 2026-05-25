@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h1>System Alerts</h1>
+</section>
+
+<div class="notif-list">
+  {% for n in notifications %}
+  <article class="glass card notif-item {% if not n.read %}unread{% endif %}">
+    <h3>{{ n.title }}</h3>
+    <p>{{ n.message }}</p>
+    <time class="muted">{{ n.created_at.strftime('%Y-%m-%d %H:%M') }}</time>
+  </article>
+  {% else %}
+  <p class="muted">No notifications yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hi-en" data-theme="{{ current_user.theme if current_user.is_authenticated else 'cyan' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Improve Yourself{% endblock %} | Creator OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="page-load">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="scanline"></div>
+
+  {% if current_user.is_authenticated and current_user.onboarding_completed %}
+  <nav class="os-nav glass premium-nav">
+    <a href="{{ url_for('main.dashboard') }}" class="logo">IMPROVE<span>YOURSELF</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="{{ url_for('main.dashboard') }}">{{ t('nav_dashboard') }}</a>
+      <a href="{{ url_for('timer.index') }}" class="nav-highlight">{{ t('nav_focus') }}</a>
+      <a href="{{ url_for('missions.list_missions') }}">{{ t('nav_missions') }}</a>
+      <a href="{{ url_for('ai.mentor') }}">{{ t('nav_mentor') }}</a>
+      <a href="{{ url_for('main.portfolio') }}">{{ t('nav_portfolio') }}</a>
+      <a href="{{ url_for('main.leaderboard') }}">{{ t('nav_leaderboard') }}</a>
+      <a href="{{ url_for('main.analytics') }}">{{ t('nav_analytics') }}</a>
+      <a href="{{ url_for('notifications.index') }}" class="notif-link">
+        {{ t('nav_alerts') }}{% if unread_notifications %}<span class="badge pulse-badge">{{ unread_notifications }}</span>{% endif %}
+      </a>
+    </div>
+    <div class="nav-user">
+      <span class="rank-pill">{{ current_user.rank_name }}</span>
+      <a href="{{ url_for('auth.logout') }}" class="btn btn-ghost btn-sm">{{ t('logout') }}</a>
+    </div>
+  </nav>
+
+  {% include 'partials/floating_actions.html' %}
+  {% endif %}
+
+  <main class="container page-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}" data-animate="flash">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="xp-popup" class="xp-popup hidden" aria-live="polite"></div>
+  <div id="level-up" class="level-up-overlay hidden">
+    <div class="level-up-card glass">
+      <p class="eyebrow">Level Up 🔥</p>
+      <h2 id="level-up-num">0</h2>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="{{ url_for('static', filename='js/particles.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

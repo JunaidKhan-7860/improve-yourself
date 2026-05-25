@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Portfolio{% endblock %}
+{% block content %}
+<section class="page-header" data-animate="hero">
+  <h1>Creator Portfolio</h1>
+  <p class="muted">Showcase work · +15 XP per upload</p>
+</section>
+
+<div class="filter-bar glass">
+  <a href="{{ url_for('main.portfolio') }}" class="filter-chip {% if not active_category %}active{% endif %}">All</a>
+  {% for cat in categories %}
+  <a href="{{ url_for('main.portfolio', category=cat) }}" class="filter-chip {% if active_category == cat %}active{% endif %}">{{ cat|title }}</a>
+  {% endfor %}
+</div>
+
+<div class="portfolio-layout">
+  <article class="glass premium-card form-card" data-animate="card">
+    <h2>Add Project</h2>
+    <form method="post" class="form">
+      <label>Title<input type="text" name="title" required></label>
+      <label>Category
+        <select name="category">
+          <option value="montage">Montage</option>
+          <option value="cinematic">Cinematic</option>
+          <option value="anime">Anime</option>
+          <option value="motion">Motion</option>
+          <option value="commercial">Commercial</option>
+          <option value="general">General</option>
+        </select>
+      </label>
+      <label>Description<textarea name="description" rows="3"></textarea></label>
+      <label>Project URL<input type="url" name="url" placeholder="https://"></label>
+      <label>Thumbnail URL<input type="url" name="thumbnail_url" placeholder="https:// (optional)"></label>
+      <button type="submit" class="btn btn-primary">Add to Showcase</button>
+    </form>
+  </article>
+
+  <div class="portfolio-grid">
+    {% for item in items %}
+    <article class="portfolio-card glass premium-card" data-animate="card">
+      <div class="portfolio-thumb" {% if item.thumbnail_url %}style="background-image:url('{{ item.thumbnail_url }}')"{% endif %}>
+        {% if not item.thumbnail_url %}<span class="thumb-placeholder">🎬</span>{% endif %}
+      </div>
+      <div class="portfolio-body">
+        <span class="tag">{{ item.category }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description[:80] }}{% if item.description|length > 80 %}…{% endif %}</p>
+        {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">View →</a>{% endif %}
+      </div>
+    </article>
+    {% else %}
+    <p class="muted empty-msg">No projects yet. Add your first showcase piece.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+.mission-workflow { padding: 1.5rem; }
+
+.mission-desc { margin-bottom: 1.5rem; line-height: 1.6; color: var(--muted); }
+
+.workflow-steps {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.workflow-steps .step {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+  padding: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.workflow-steps .step.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.workflow-steps .step.done {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 1rem;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+  border-color: var(--accent);
+  background: rgba(0, 229, 255, 0.06);
+}
+
+.upload-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+.upload-preview { margin-top: 1rem; }
+.upload-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.status-banner {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+
+.status-banner.approved { border-color: #4ade80; background: rgba(74,222,128,0.08); }
+.status-banner.revision { border-color: #fbbf24; background: rgba(251,191,36,0.08); }
+.status-banner.rejected { border-color: #f87171; background: rgba(248,113,113,0.08); }
+.status-banner.pending { border-color: var(--accent); }
+
+.ai-feedback { margin-top: 0.75rem; line-height: 1.5; white-space: pre-wrap; }
+
+.review-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(5,6,15,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.review-modal.hidden { display: none; }
+
+.review-card {
+  max-width: 480px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.mission-title-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+.mission-progress-visual { margin: 0.75rem 0; }
+
+.status-pill {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.status-pill.in_progress { color: var(--accent); }
+.status-pill.pending_review { color: #fbbf24; }
+.status-pill.completed { color: #4ade80; }
+.status-pill.revision_requested { color: #fb923c; }

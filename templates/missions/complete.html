@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Mission Complete{% endblock %}
+{% block content %}
+<section class="celebration-screen" data-animate="hero">
+  <div class="celebration-card glass premium-card">
+    <div class="burst-ring"></div>
+    <p class="eyebrow">Mission Cleared</p>
+    <h1 class="neon-text">{{ mission.title }}</h1>
+    <p class="xp-reward">+{{ xp }} XP</p>
+    <span class="rarity {{ mission.rarity_class }}">{{ mission.rarity_class|upper }}</span>
+    {% if leveled_up %}
+    <p class="level-up-msg">🚀 Level Up! You advanced to Level {{ current_user.level }}</p>
+    {% endif %}
+    <div class="celebration-actions">
+      <a href="{{ url_for('missions.list_missions') }}" class="btn btn-primary">Next Mission</a>
+      <a href="{{ url_for('main.dashboard') }}" class="btn btn-ghost">Dashboard</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.IYAnimations) {
+      IYAnimations.showXpPopup({{ xp }}, 'Mission Complete');
+      {% if leveled_up %}IYAnimations.showLevelUp({{ current_user.level }});{% endif %}
+    }
+  });
+</script>
+{% endblock %}

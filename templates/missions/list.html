@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Missions{% endblock %}
+{% block content %}
+<section class="page-header" data-animate="hero">
+  <div>
+    <h1>{{ t('mission_board') }}</h1>
+    <p class="muted">Level {{ current_user.level }} · {{ current_user.rank_name }} · {{ t('xp_earn_time') }}</p>
+  </div>
+  <form method="post" action="{{ url_for('missions.generate_more_missions') }}" class="mission-action-row">
+    <input type="hidden" name="count" value="6">
+    <button type="submit" class="btn btn-secondary btn-sm">Generate More Missions</button>
+  </form>
+</section>
+
+<div class="filter-bar glass">
+  <form method="get" class="filter-form">
+    <select name="category" onchange="this.form.submit()">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}" {% if active_category == cat %}selected{% endif %}>{{ cat|title }}</option>
+      {% endfor %}
+    </select>
+    <select name="rarity" onchange="this.form.submit()">
+      <option value="">All Rarities</option>
+      <option value="common" {% if active_rarity == 'common' %}selected{% endif %}>Common</option>
+      <option value="rare" {% if active_rarity == 'rare' %}selected{% endif %}>Rare</option>
+      <option value="epic" {% if active_rarity == 'epic' %}selected{% endif %}>Epic</option>
+      <option value="legendary" {% if active_rarity == 'legendary' %}selected{% endif %}>Legendary</option>
+    </select>
+  </form>
+</div>
+
+<div class="mission-grid premium-grid">
+  {% for mission, um in available %}
+  <article class="glass mission-card premium-card rarity-{{ mission.rarity_class }}" data-animate="card" {% if mission.expires_at %}data-expires-at="{{ mission.expires_at.isoformat() }}"{% endif %}>
+    <div class="mission-meta">
+      <span class="type-badge {{ mission.mission_type }}">{{ mission.type_label }}</span>
+      <span class="rarity {{ mission.rarity_class }}">{{ mission.rarity_class }}</span>
+      <span class="tag">{{ mission.category }}</span>
+      <span class="diff">D{{ mission.difficulty }}</span>
+    </div>
+    <h3>{{ mission.title }}</h3>
+    <p>{{ mission.description[:100] }}{% if mission.description|length > 100 %}…{% endif %}</p>
+    {% if mission.refresh_interval != 'none' %}
+    <p class="muted countdown" data-expires-at="{{ mission.expires_at.isoformat() if mission.expires_at else '' }}">
+      Refreshes {{ mission.refresh_interval }}
+    </p>
+    {% endif %}
+    <div class="mission-footer">
+      <span class="xp-tag">+{{ mission.xp_reward }} XP</span>
+      {% if um %}<span class="status-pill {{ um.status }}">{{ um.status_label }}</span>{% endif %}
+      <a href="{{ url_for('missions.detail', mission_id=mission.id) }}" class="btn btn-sm btn-primary">
+        {% if um and um.status == 'completed' %}View{% elif um %}Continue{% else %}Accept{% endif %}
+      </a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if locked %}
+<section class="locked-section">
+  <h2 class="muted">Locked — Level Up to Unlock</h2>
+  <div class="mission-grid">
+    {% for mission in locked %}
+    <article class="glass mission-card locked premium-card" data-animate="card">
+      <span class="lock-icon">🔒</span>
+      <h3>{{ mission.title }}</h3>
+      <p class="muted">{{ mission.unlock_summary }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

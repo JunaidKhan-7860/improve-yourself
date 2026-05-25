@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Flask Creator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Create New Mission</h1>
+        <form action="" method="post">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required>
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+            <label for="difficulty">Difficulty (1-5):</label>
+            <input type="number" id="difficulty" name="difficulty" min="1" max="5" value="1" required>
+            <label for="xp_reward">XP Reward:</label>
+            <input type="number" id="xp_reward" name="xp_reward" value="10" required>
+            <button type="submit">Create Mission</button>
+        </form>
+        <p><a href="{{ url_for('main.dashboard') }}">Back to Dashboard</a></p>
+    </div>
+</body>
+</html>

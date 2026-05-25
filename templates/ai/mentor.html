@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ t('mentor_title') }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mentor.css') }}">
+{% endblock %}
+{% block content %}
+<section class="page-header holo-header" data-animate="hero">
+  <div class="holo-line"></div>
+  <h1>{{ t('mentor_title') }}</h1>
+  <p class="muted">{{ t('mentor_sub') }} · {{ current_user.path_config.name }}</p>
+</section>
+
+<div class="mentor-layout">
+  <aside class="glass mentor-sidebar holo-panel" data-animate="card">
+    <h3>Quick Coaching</h3>
+    <div class="topic-grid">
+      {% for key, label in categories %}
+      <button type="button" class="topic-btn" data-prompt="{{ key }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    <div class="mentor-status"><span class="pulse-dot"></span> Coach online</div>
+  </aside>
+
+  <section class="mentor-panel glass premium-card holo-panel" data-animate="card">
+    <div class="mentor-header">
+      <div class="ai-avatar hologram">◈</div>
+      <div>
+        <strong>Creator Mentor</strong>
+        <p class="muted">{{ current_user.skill_label }} · {{ current_user.goal_label }}</p>
+      </div>
+    </div>
+    <div id="chat-log" class="chat-log">
+      {% if history %}
+        {% for msg in history %}
+        <div class="chat-row {{ msg.role }}">
+          <div class="chat-bubble {{ msg.role }}">{{ msg.content }}</div>
+          <time>{{ msg.created_at.strftime('%H:%M') }}</time>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="chat-row assistant">
+          <div class="chat-bubble assistant">Systems online. Pacing, color, clients, burnout — kuch bhi pooch. Main tera {{ current_user.path_config.name }} coach hoon.</div>
+        </div>
+      {% endif %}
+      <div id="typing-indicator" class="typing-indicator hidden"><span></span><span></span><span></span></div>
+    </div>
+    <form id="chat-form" class="chat-input-row">
+      <input type="text" id="chat-message" placeholder="{{ t('mentor_placeholder') }}" autocomplete="off" required>
+      <button type="submit" class="btn btn-primary">{{ t('mentor_send') }}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/mentor.js') }}"></script>
+{% endblock %}
